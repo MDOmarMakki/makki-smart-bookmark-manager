@@ -27,14 +27,15 @@
   function hashOf(str) { var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
   function tileColor(url) { return TILE_COLORS[hashOf(MSBM.hostOf(url)) % TILE_COLORS.length]; }
   function letterOf(bm) { return esc((bm.title || MSBM.hostOf(bm.url) || "?").trim().charAt(0).toUpperCase()); }
-  function faviconUrl(url) {
+  function faviconUrl(url, bm) {
+    if (bm && bm.favicon) return bm.favicon;
     if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getURL && /^https?:/.test(url || "")) {
       return chrome.runtime.getURL("/_favicon/?pageUrl=" + encodeURIComponent(url) + "&size=64");
     }
     return "";
   }
   function favTile(bm) {
-    var fav = faviconUrl(bm.url);
+    var fav = faviconUrl(bm.url, bm);
     /* v2.1.1: real favicon renders bare (transparent, no white/colored box);
        the colored letter tile is only a fallback until/if the icon loads. */
     return '<span class="fav-tile">' +
@@ -339,7 +340,7 @@
       '<span class="row-star' + (bm.fav ? " on" : "") + '">' + icon("star") + "</span>" + tagsHtml(bm) + hoverActions(bm);
   }
   function cardHtml(bm) {
-    var fav = faviconUrl(bm.url);
+    var fav = faviconUrl(bm.url, bm);
     var grads = ["linear-gradient(135deg,#7c6bd9,#b9a7e6)","linear-gradient(135deg,#e0709a,#f2b8c6)",
       "linear-gradient(135deg,#2f9e8f,#8fd0c2)","linear-gradient(135deg,#e8b13c,#f2d38a)",
       "linear-gradient(135deg,#571631,#d94f70)","linear-gradient(135deg,#4a7dd4,#9dbdea)"];
@@ -347,8 +348,8 @@
       ? '<div class="card-cover has-og" style="background-image:url(' + esc(JSON.stringify(bm.image)) + ')">' +
         (fav ? '<img class="fav fav-img" alt="" src="' + esc(fav) + '">' : "") + "</div>"
       : '<div class="card-cover" style="background:' + grads[hashOf(bm.url) % grads.length] + '">' +
-        '<img class="cover-mark" alt="" src="icons/icon128.png">' +
-        (fav ? '<img class="fav fav-img" alt="" src="' + esc(fav) + '">' : "") + "</div>";
+        '<img class="cover-mark' + (fav ? " cover-fav" : "") + '" alt="" src="' + esc(fav || "icons/icon128.png") + '">' +
+        "</div>";
     return cover + (bm.fav ? '<span class="card-star">' + icon("star") + "</span>" : "") +
       '<div class="card-body"><div class="card-title">' + esc(bm.title) + '</div>' +
       '<div class="card-host">' + esc(MSBM.hostOf(bm.url)) + "</div>" +
