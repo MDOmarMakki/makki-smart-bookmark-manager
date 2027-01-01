@@ -340,3 +340,4 @@ box-shadow:0 4px 12px rgba(38,34,28,.18)}
 .ha-btn.on{background:var(--rose);border-color:var(--rose);color:#fff}
 .ha-btn.on .ic{fill:currentColor}
 .card .hover-actions{top:8px;right:8px}
+.card-cover .cover-mark.cover-fav{width:54px;height:54px;object-fit:contain;border-radius:12px;background:rgba(255,255,255,.92);padding:7px;box-sizing:border-box}
