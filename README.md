@@ -9,7 +9,7 @@
 A visual, drag-and-drop bookmark manager that replaces your Chrome new tab page.
 Local-first: **no account, no tracking, no analytics, no server.** Your bookmarks never leave your device.
 
-**Created by [MD Omar Makki](https://mdomarmakki.com)**  
+**Created by [MD Omar Makki](https://mdomarmakki.com)** ([MDOmarMakki.Com](https://mdomarmakki.com) · [OmarMakki.Com](https://omarmakki.com))  
 **Maintained by [Tech Makki](https://techmakki.com)**
 
 GitHub: [github.com/MDOmarMakki](https://github.com/MDOmarMakki) · Free & open source (AGPL-3.0) — stars and forks welcome ⭐
