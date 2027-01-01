@@ -1,0 +1,47 @@
+/* Makki Smart Bookmark Manager v2 side panel — Design E, light lavender-cream menu surface. */
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{padding:18px 14px;font-family:-apple-system,"Segoe UI","Noto Sans",sans-serif;color:#3a1224;min-height:100vh;
+background:radial-gradient(420px 300px at 90% 0%,rgba(217,79,112,.16),rgba(217,79,112,0) 65%),
+linear-gradient(170deg,#fdf0f3 0%,#f3e8ff 55%,#fff3d6 100%)}
+header{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+header img{border-radius:11px}
+.name{font-size:14.5px;font-weight:800}
+.sub{font-size:10.5px;color:#8a6474;font-weight:700}
+.sub a{color:#7c1d3a;text-decoration:none}.sub a:hover{color:#c23a5c;text-decoration:underline}
+.search-wrap{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.78);
+border:1px solid rgba(160,58,88,.22);border-radius:999px;padding:11px 16px;color:#9a5b74}
+.search-wrap input{flex:1;background:none;border:none;outline:none;color:#2a0817;font:inherit;font-size:13px;font-weight:600}
+.search-wrap input::placeholder{color:#b98a9c}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sp-dashboard{width:100%;margin:0 0 12px;background:#d94f70;color:#fff;border:none;border-radius:999px;
+padding:13px;font-size:13.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+box-shadow:0 10px 24px rgba(217,79,112,.38)}
+#sp-dashboard:hover{background:#c23a5c}
+#sp-session{width:100%;margin:12px 0 6px;background:rgba(255,255,255,.78);color:#7c1d3a;border:1px solid rgba(160,58,88,.28);border-radius:999px;
+padding:12px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+box-shadow:0 10px 24px rgba(217,79,112,.38)}
+#sp-session:hover{background:rgba(217,79,112,.14);color:#2a0817}
+.board-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.2px;
+margin:18px 4px 9px;color:#a03a58;text-transform:uppercase}
+.board-title .dot{width:10px;height:10px;border-radius:4px;border:1.5px solid rgba(90,30,55,.45)}
+.board-title .in{color:#9a6a7d;text-transform:none;font-weight:700}
+.item{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.8);border:1px solid rgba(160,58,88,.16);
+border-radius:16px;padding:10px 12px;margin-bottom:8px;color:#2a0817;box-shadow:0 2px 0 rgba(90,30,55,.1)}
+.item:hover{background:#fff}
+.fav-tile{width:32px;height:32px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;
+color:#fff;font-weight:900;font-size:13px;position:relative;overflow:hidden}
+.fav-tile img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:contain;background:transparent;border-radius:8px}
+.fav-tile.has-fav{background:transparent!important;overflow:visible}
+.fav-tile.has-fav .fav-letter{display:none}
+.item .t{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .h{font-size:10.5px;color:#9a6a7d;font-weight:650}
+.star{width:12px;height:12px;fill:#c9a227;stroke:#c9a227;vertical-align:-1px;margin-right:4px}
+.empty{color:#8a6474;font-weight:700;text-align:center;padding:30px 10px}
+footer{margin-top:20px;text-align:center;font-size:10.5px;color:#8a6474;font-weight:650}
+footer a{color:#7c1d3a}
+
+.fav-tile{background:transparent}
+.fav-tile .fav-mark{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.fav-tile img.fav-img{mix-blend-mode:multiply;border-radius:0}
+.fav-tile.has-fav .fav-mark{display:none}

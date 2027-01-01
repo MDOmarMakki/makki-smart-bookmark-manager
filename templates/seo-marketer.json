@@ -1,0 +1,66 @@
+{
+  "app": "makki-smart-bookmark",
+  "type": "board-template",
+  "v": 1,
+  "name": "SEO Marketer",
+  "icon": "chart",
+  "color": "#c9f2dd",
+  "bookmarks": [
+    {
+      "title": "Google Search Console",
+      "url": "https://search.google.com/search-console",
+      "tags": [
+        "seo"
+      ]
+    },
+    {
+      "title": "Google Analytics",
+      "url": "https://analytics.google.com",
+      "tags": [
+        "analytics"
+      ]
+    },
+    {
+      "title": "PageSpeed Insights",
+      "url": "https://pagespeed.web.dev",
+      "tags": [
+        "speed"
+      ]
+    },
+    {
+      "title": "Ahrefs Free Tools",
+      "url": "https://ahrefs.com/free-seo-tools",
+      "tags": [
+        "seo"
+      ]
+    },
+    {
+      "title": "Meta Ads Manager",
+      "url": "https://adsmanager.facebook.com",
+      "tags": [
+        "ads"
+      ]
+    },
+    {
+      "title": "Google Ads",
+      "url": "https://ads.google.com",
+      "tags": [
+        "ads"
+      ]
+    },
+    {
+      "title": "ChatGPT",
+      "url": "https://chatgpt.com",
+      "tags": [
+        "ai"
+      ]
+    },
+    {
+      "title": "Claude",
+      "url": "https://claude.ai",
+      "tags": [
+        "ai"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "app": "makki-smart-bookmark",
+  "type": "board-template",
+  "v": 1,
+  "name": "Shop Owner",
+  "icon": "bag",
+  "color": "#ffe3c2",
+  "bookmarks": [
+    {
+      "title": "Facebook Business Suite",
+      "url": "https://business.facebook.com",
+      "tags": [
+        "shop"
+      ]
+    },
+    {
+      "title": "WhatsApp Business",
+      "url": "https://business.whatsapp.com",
+      "tags": [
+        "shop"
+      ]
+    },
+    {
+      "title": "bKash",
+      "url": "https://www.bkash.com",
+      "tags": [
+        "payment"
+      ]
+    },
+    {
+      "title": "Nagad",
+      "url": "https://nagad.com.bd",
+      "tags": [
+        "payment"
+      ]
+    },
+    {
+      "title": "Pathao Courier",
+      "url": "https://pathao.com",
+      "tags": [
+        "courier"
+      ]
+    },
+    {
+      "title": "Steadfast Courier",
+      "url": "https://steadfast.com.bd",
+      "tags": [
+        "courier"
+      ]
+    },
+    {
+      "title": "Google Sheets",
+      "url": "https://sheets.google.com",
+      "tags": [
+        "orders"
+      ]
+    },
+    {
+      "title": "Canva",
+      "url": "https://www.canva.com",
+      "tags": [
+        "design"
+      ]
+    }
+  ]
+}

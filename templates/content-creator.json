@@ -1,0 +1,66 @@
+{
+  "app": "makki-smart-bookmark",
+  "type": "board-template",
+  "v": 1,
+  "name": "Content Creator",
+  "icon": "play",
+  "color": "#ffd9e2",
+  "bookmarks": [
+    {
+      "title": "YouTube Studio",
+      "url": "https://studio.youtube.com",
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "title": "CapCut",
+      "url": "https://www.capcut.com",
+      "tags": [
+        "edit"
+      ]
+    },
+    {
+      "title": "Canva",
+      "url": "https://www.canva.com",
+      "tags": [
+        "design"
+      ]
+    },
+    {
+      "title": "Pexels",
+      "url": "https://www.pexels.com",
+      "tags": [
+        "stock"
+      ]
+    },
+    {
+      "title": "Pixabay",
+      "url": "https://pixabay.com",
+      "tags": [
+        "stock"
+      ]
+    },
+    {
+      "title": "TikTok",
+      "url": "https://www.tiktok.com",
+      "tags": [
+        "social"
+      ]
+    },
+    {
+      "title": "Instagram",
+      "url": "https://www.instagram.com",
+      "tags": [
+        "social"
+      ]
+    },
+    {
+      "title": "Facebook",
+      "url": "https://www.facebook.com",
+      "tags": [
+        "social"
+      ]
+    }
+  ]
+}

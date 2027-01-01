@@ -1,0 +1,66 @@
+{
+  "app": "makki-smart-bookmark",
+  "type": "board-template",
+  "v": 1,
+  "name": "Freelancer",
+  "icon": "briefcase",
+  "color": "#cdeaff",
+  "bookmarks": [
+    {
+      "title": "MD Omar Makki — Learn Digital Skills",
+      "url": "https://mdomarmakki.com",
+      "tags": [
+        "learn"
+      ]
+    },
+    {
+      "title": "Tech Makki",
+      "url": "https://techmakki.com",
+      "tags": [
+        "agency"
+      ]
+    },
+    {
+      "title": "Upwork",
+      "url": "https://www.upwork.com",
+      "tags": [
+        "marketplace"
+      ]
+    },
+    {
+      "title": "Fiverr",
+      "url": "https://www.fiverr.com",
+      "tags": [
+        "marketplace"
+      ]
+    },
+    {
+      "title": "Wise",
+      "url": "https://wise.com",
+      "tags": [
+        "payment"
+      ]
+    },
+    {
+      "title": "Payoneer",
+      "url": "https://www.payoneer.com",
+      "tags": [
+        "payment"
+      ]
+    },
+    {
+      "title": "Notion",
+      "url": "https://www.notion.so",
+      "tags": [
+        "productivity"
+      ]
+    },
+    {
+      "title": "Canva",
+      "url": "https://www.canva.com",
+      "tags": [
+        "design"
+      ]
+    }
+  ]
+}

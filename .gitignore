@@ -1,0 +1,14 @@
+# Dependencies / build output (extension itself has no build step)
+node_modules/
+dist/
+*.zip
+
+# Local design exploration — not part of the published repo
+design-mocks/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Makki Smart Bookmark Manager — Design Preview v2.2.1</title>
+<style>
+  body{margin:0;font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;background:#1d0512;color:#f6e8ee}
+  header{padding:10px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px}
+  header b{color:#ffe08a}
+  iframe{width:100%;height:calc(100vh - 44px);border:0;display:block}
+  body.shot header{display:none}
+  body.shot iframe{height:100vh}
+</style>
+</head>
+<body>
+<header>
+  <div><b>Makki Smart Bookmark Manager v2.2.1</b> — Design E preview · board pager demo: Daily Tools has 50 bookmarks, 15 per page · Private Vault demo PIN: <b>1234</b> · demo password: <b>123456</b> (demo only)</div>
+  <span>Created by MD Omar Makki · Maintained by Tech Makki</span>
+</header>
+<script src="lib/vault.js"></script>
+<script>
+/* Demo state matching Design E. Letter tiles render locally. */
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.has("shot") || params.has("lock")) document.body.className = "shot";
+  var n = 0;
+  function id() { return "demo" + (++n); }
+  function bm(title, url, tags, opts) {
+    opts = opts || {};
+    return { id: id(), title: title, url: url, image: "", tags: tags || [], kind: opts.kind || "link",
+             text: opts.text || "", items: opts.items || [], due: opts.due || "", priority: opts.priority || "normal",
+             note: opts.note || "", fav: !!opts.fav, pin: !!opts.pin, readLater: !!opts.readLater,
+             opens: opts.opens || 0, lastOpenedAt: 0, createdAt: Date.now() - (opts.age || 0) };
+  }
+  function board(name, icon, color, bookmarks) {
+    return { id: id(), name: name, icon: icon, color: color, bookmarks: bookmarks };
+  }
+  var work = { id: id(), name: "Work", color: "#ffe08a", boards: [
+    board("MD Omar Makki", "star", "#ffd9e2", [
+      bm("MD Omar Makki", "https://mdomarmakki.com", ["creator"]),
+      bm("Omar Makki", "https://omarmakki.com", ["creator"]),
+      bm("Tech Makki", "https://techmakki.com", ["agency"]),
+      bm("Fitnesthetic", "https://fitnesthetic.com", ["fitness"]),
+      bm("Rounduply", "https://rounduply.com", ["project"]),
+      bm("MD Omar Makki on YouTube", "https://www.youtube.com/@Omar_Makki", ["youtube"]),
+      bm("MD Omar Makki on GitHub", "https://github.com/MDOmarMakki", ["github"]),
+      bm("MD Omar Makki on Facebook", "https://www.facebook.com/MDOmarMakkiOfficial", ["facebook"]),
+      bm("MD Omar Makki on Instagram", "https://www.instagram.com/MDOmarMakki", ["instagram"]),
+      bm("MD Omar Makki on TikTok", "https://www.tiktok.com/@MDOmarMakki", ["tiktok"])
+    ]),
+    board("Daily Tools", "briefcase", "#c9f2dd", [
+      bm("YouTube", "https://youtube.com", ["video"], { fav: true }),
+      bm("Gmail", "https://mail.google.com", ["mail"]),
+      bm("ChatGPT", "https://chatgpt.com", ["ai"], { fav: true }),
+      bm("GitHub", "https://github.com", ["code"]),
+      bm("Notion", "https://notion.so", ["notes"])
+    ].concat(Array.from({ length: 45 }, function (_, i) {
+      var n = i + 6;
+      return bm("Tool " + (n < 10 ? "0" : "") + n, "https://example.com/tool-" + n, ["tool"]);
+    }))),
+    board("SEO & Marketing", "chart", "#ffe3c2", [
+      bm("Ahrefs", "https://ahrefs.com", ["seo"], { fav: true }),
+      bm("SEMrush", "https://semrush.com", ["seo"]),
+      bm("Analytics", "https://analytics.google.com", ["data"]),
+      bm("Search Console", "https://search.google.com", ["google"]),
+      bm("Meta Business", "https://business.facebook.com", ["ads"])
+    ]),
+    board("Content Creator", "play", "#e4dcff", [
+      bm("Canva", "https://canva.com", ["design"], { fav: true }),
+      bm("CapCut", "https://capcut.com", ["video"]),
+      bm("Figma", "https://figma.com", ["ui"]),
+      bm("Unsplash", "https://unsplash.com", ["photo"]),
+      bm("YouTube Studio", "https://studio.youtube.com", ["channel"], { fav: true })
+    ]),
+    board("Shop & Payments", "bag", "#cdeaff", [
+      bm("bKash", "https://bkash.com", ["pay"], { fav: true }),
+      bm("Nagad", "https://nagad.com.bd", ["pay"]),
+      bm("Daraz", "https://daraz.com.bd", ["shop"]),
+      bm("PayPal", "https://paypal.com", ["pay"]),
+      bm("Stripe", "https://stripe.com", ["pay"])
+    ])
+  ]};
+  var personal = { id: id(), name: "Personal", color: "#e77a95", boards: [
+    board("Watch & Learn", "book", "#e4dcff", [
+      bm("YouTube", "https://www.youtube.com", ["video"]),
+      bm("Khan Academy", "https://www.khanacademy.org", ["learn"]),
+      bm("Coursera", "https://www.coursera.org", ["course"]),
+      bm("Wikipedia", "https://www.wikipedia.org", ["reference"])
+    ]),
+    board("Life", "home", "#ffd9e2", [
+      bm("Prothom Alo", "https://www.prothomalo.com", ["news"]),
+      bm("The Daily Star", "https://www.thedailystar.net", ["news"]),
+      bm("Duolingo", "https://www.duolingo.com", ["language"]),
+      bm("Weekend plan", "", [], { kind: "todo", priority: "high",
+        items: [{ text: "Family time", done: true }, { text: "Record 2 Shorts", done: false }] })
+    ])
+  ]};
+  var state = {
+    version: 2, seeded: true, creatorBoardSeeded: true, pages: [work, personal],
+    trash: [{ bm: bm("Old Tool", "https://example.com/old", []), pageId: work.id, boardId: work.boards[0].id, deletedAt: Date.now() }],
+    activePageId: work.id,
+    settings: { theme: "plum", accent: "#d94f70", wallpaper: "", wallDim: 0, wallBlur: 0,
+                density: 3, view: params.has("visual") ? "visual" : "list", lang: "en", privacy: false, lastBoard: null,
+                autoLockMin: 5, name: "Omar Makki", boardPageSize: 15, lastBackupAt: Date.now(), backupHistory: [], driveClientId: "" }
+  };
+  try { localStorage.setItem("msbm_state_v1", JSON.stringify(state)); } catch (e) {}
+  var demoPrivate = { boards: [
+    board("Bank & Finance", "shield", "#e4dcff", [
+      bm("Demo Bank — Login", "https://example.com/bank", ["bank"], { fav: true }),
+      bm("Demo Tax Portal", "https://example.com/tax", ["tax"])
+    ]),
+    board("Personal Docs", "note", "#ffd9e2", [
+      bm("Demo Private Notes", "https://example.com/notes", ["personal"])
+    ])
+  ]};
+  function show() {
+    document.getElementById("preview-frame").src =
+      params.has("lock") ? "newtab.html#private" : "newtab.html";
+  }
+  if (window.MSBM_VAULT && window.crypto && crypto.subtle) {
+    MSBM_VAULT.create("123456", demoPrivate, "1234").then(function (created) {
+      try { localStorage.setItem("msbm_vault_v1", JSON.stringify(created.record)); } catch (e) {}
+      show();
+    }).catch(show);
+  } else show();
+})();
+</script>
+<iframe id="preview-frame" title="New tab preview"></iframe>
+</body>
+</html>

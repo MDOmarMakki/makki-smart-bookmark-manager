@@ -1,0 +1,66 @@
+{
+  "app": "makki-smart-bookmark",
+  "type": "board-template",
+  "v": 1,
+  "name": "Student",
+  "icon": "book",
+  "color": "#e4dcff",
+  "bookmarks": [
+    {
+      "title": "Khan Academy",
+      "url": "https://www.khanacademy.org",
+      "tags": [
+        "learn"
+      ]
+    },
+    {
+      "title": "Coursera",
+      "url": "https://www.coursera.org",
+      "tags": [
+        "course"
+      ]
+    },
+    {
+      "title": "YouTube",
+      "url": "https://www.youtube.com",
+      "tags": [
+        "video"
+      ]
+    },
+    {
+      "title": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "tags": [
+        "reference"
+      ]
+    },
+    {
+      "title": "Google Scholar",
+      "url": "https://scholar.google.com",
+      "tags": [
+        "research"
+      ]
+    },
+    {
+      "title": "Duolingo",
+      "url": "https://www.duolingo.com",
+      "tags": [
+        "language"
+      ]
+    },
+    {
+      "title": "ChatGPT",
+      "url": "https://chatgpt.com",
+      "tags": [
+        "ai"
+      ]
+    },
+    {
+      "title": "GitHub",
+      "url": "https://github.com",
+      "tags": [
+        "code"
+      ]
+    }
+  ]
+}

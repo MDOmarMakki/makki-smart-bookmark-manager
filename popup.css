@@ -1,0 +1,84 @@
+/* Makki Smart Bookmark Manager v2.2 popup — Design E light + plum/rose.
+   Created by MD Omar Makki · Maintained by Tech Makki */
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{width:380px;max-height:600px;overflow-y:auto;padding:16px;color:#33101f;
+font-family:-apple-system,"Segoe UI","Noto Sans",sans-serif;
+background:radial-gradient(360px 200px at 90% 0%,#ffd9e2,rgba(255,217,226,0) 65%),
+linear-gradient(165deg,#fdf0f3,#f6ecff 55%,#fff6df)}
+header{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.logo{border-radius:12px;box-shadow:0 8px 20px rgba(201,24,74,.35)}
+.name{font-size:15.5px;font-weight:850;letter-spacing:-.3px;color:#2a0817}
+.sub{font-size:11px;color:#9c7182;font-weight:700}
+.sub a{color:#c9184a;text-decoration:none}.sub a:hover{text-decoration:underline}
+.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.open-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.open-row button{border-radius:999px;padding:12px 8px;font-size:13px;font-weight:800;cursor:pointer;
+display:flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s,background .12s}
+.open-row button:hover{transform:translateY(-1px)}
+#btn-dashboard{background:#d94f70;color:#fff;border:none;box-shadow:0 12px 26px rgba(217,79,112,.4)}
+#btn-dashboard:hover{background:#c9184a}
+#btn-sidepanel{background:rgba(255,255,255,.75);color:#571631;border:1.5px solid rgba(87,22,49,.28)}
+#btn-sidepanel:hover{background:#fff;border-color:#d94f70;color:#c9184a}
+.card{background:rgba(255,255,255,.82);border:1px solid rgba(87,22,49,.12);border-radius:20px;
+padding:15px;box-shadow:0 14px 34px rgba(87,22,49,.12);margin-bottom:12px}
+.page-head{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+#page-fav{width:34px;height:34px;object-fit:contain;background:transparent;mix-blend-mode:multiply}
+#page-host{font-size:13.5px;font-weight:850;color:#2a0817;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:270px}
+.page-hint{font-size:11px;color:#9c7182;font-weight:650}
+#preview img{width:100%;height:104px;object-fit:cover;background:transparent;border-radius:14px;margin-top:10px}
+label{display:block;font-size:10.5px;font-weight:850;letter-spacing:.6px;color:#9c7182;margin:11px 0 5px;text-transform:uppercase}
+input[type=text],input[type=url],input[type=password],input[type=search],textarea,select{width:100%;
+background:#fff;border:1.5px solid rgba(87,22,49,.16);border-radius:12px;padding:9px 11px;color:#33101f;
+font:inherit;font-size:13px;font-weight:600;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#d94f70;box-shadow:0 0 0 3px rgba(217,79,112,.16)}
+textarea{resize:vertical}
+.sel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sel-wrap{display:flex;gap:6px}
+.sel-wrap select{flex:1;min-width:0}
+.plus{width:38px;flex:none;border-radius:12px;border:1.5px dashed rgba(201,24,74,.5);background:#fff0f4;
+color:#c9184a;font-size:19px;font-weight:800;cursor:pointer;line-height:1}
+.plus:hover{background:#ffd9e2}
+.create-row{display:flex;gap:7px;margin-top:9px}
+.create-row input{flex:1}
+.create-row button{flex:none;background:#571631;color:#fff;border:none;border-radius:12px;
+padding:0 14px;font-size:12.5px;font-weight:800;cursor:pointer}
+.create-row button:hover{background:#2a0817}
+#dup{background:#fff6df;border:1px solid #e8c96a;color:#7a5a12;border-radius:12px;
+padding:9px 12px;font-size:12px;font-weight:700;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;cursor:pointer;
+background:#fff;border:1.5px solid rgba(87,22,49,.2);color:#6b4254;font-size:12.5px;font-weight:800;
+transition:all .13s}
+.chip:hover{border-color:#d94f70;color:#c9184a;transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:#d94f70;border-color:#d94f70;color:#fff;box-shadow:0 8px 18px rgba(217,79,112,.38)}
+.chip[aria-pressed="true"] .ic{fill:currentColor}
+#private-box{margin-top:13px;background:#fff0f4;border:1px solid rgba(217,79,112,.4);border-radius:16px;padding:13px}
+#private-box label{margin-top:0}
+.pw-row{display:flex;gap:8px}
+.pw-row input{flex:1}
+#btn-vault-unlock{background:#571631;border:none;color:#fff;border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer}
+#vault-msg{font-size:12px;font-weight:700;color:#c9184a;margin-top:8px;min-height:15px}
+#vault-msg.ok{color:#1d7a4c}
+#btn-save{width:100%;margin-top:15px;background:linear-gradient(135deg,#e7547c,#c9184a);color:#fff;border:none;
+border-radius:999px;padding:14px;font-size:14.5px;font-weight:850;cursor:pointer;box-shadow:0 14px 30px rgba(201,24,74,.42)}
+#btn-save:hover{filter:brightness(1.07)}
+.quick-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.quick-row button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border-radius:999px;
+background:#fff;border:1.5px solid rgba(87,22,49,.18);color:#571631;font-size:12.5px;font-weight:800;cursor:pointer}
+.quick-row button:hover{border-color:#d94f70;color:#c9184a}
+#msg{text-align:center;font-size:12.5px;font-weight:800;color:#1d7a4c;margin-top:10px;min-height:16px}
+.recent-head{font-size:12px;font-weight:850;letter-spacing:.5px;text-transform:uppercase;color:#9c7182;margin-bottom:9px}
+.search-wrap{position:relative;margin-bottom:9px}
+.search-wrap .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#b98a9c}
+.search-wrap input{padding-left:34px;border-radius:999px}
+.recent-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:none;
+padding:8px 6px;border-radius:13px;cursor:pointer;font:inherit}
+.recent-item:hover{background:#fff0f4}
+.recent-item img{width:24px;height:24px;object-fit:contain;background:transparent;mix-blend-mode:multiply;flex:none}
+.recent-item .rt{flex:1;min-width:0}
+.recent-item .rt b{display:block;font-size:12.5px;font-weight:800;color:#33101f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-item .rt small{font-size:10.5px;color:#a89a7d;font-weight:700}
+.recent-empty{font-size:12px;color:#9c7182;font-weight:650;text-align:center;padding:8px}
+footer{text-align:center;font-size:10.5px;color:#9c7182;font-weight:650;padding-bottom:2px}
+footer a{color:#c9184a}
