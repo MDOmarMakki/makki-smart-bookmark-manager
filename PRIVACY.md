@@ -2,7 +2,7 @@
 
 _Last updated: 2026-12-28_
 
-**Created by [MD Omar Makki](https://mdomarmakki.com)**  
+**Created by [MD Omar Makki](https://mdomarmakki.com)** ([MDOmarMakki.Com](https://mdomarmakki.com) · [OmarMakki.Com](https://omarmakki.com))  
 **Maintained by [Tech Makki](https://techmakki.com)**
 
 ## Short version
