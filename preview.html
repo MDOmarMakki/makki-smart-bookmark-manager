@@ -19,7 +19,22 @@
 </header>
 <script src="lib/vault.js"></script>
 <script>
-/* Demo state matching Design E. Letter tiles render locally. */
+/* Demo state matching Design E. Real site favicons are bundled locally in
+   docs/demo-icons so the preview shows the same icons as the extension. */
+  var DEMO_ICONS = {
+    "mdomarmakki.com":"mdomarmakki","omarmakki.com":"omarmakki","techmakki.com":"techmakki",
+    "fitnesthetic.com":"fitnesthetic","rounduply.com":"rounduply","youtube.com":"youtube",
+    "www.youtube.com":"youtube","studio.youtube.com":"youtube","mail.google.com":"gmail",
+    "chatgpt.com":"chatgpt","github.com":"github","ahrefs.com":"ahrefs","semrush.com":"semrush",
+    "analytics.google.com":"analytics","search.google.com":"searchconsole",
+    "www.facebook.com":"facebook","business.facebook.com":"meta",
+    "www.instagram.com":"instagram","www.tiktok.com":"tiktok","notion.so":"notion",
+    "canva.com":"canva","figma.com":"figma"
+  };
+  function demoFavicon(url) {
+    try { var h = new URL(url).hostname; return DEMO_ICONS[h] ? "docs/demo-icons/" + DEMO_ICONS[h] + ".png" : ""; }
+    catch (e) { return ""; }
+  }
 (function () {
   var params = new URLSearchParams(location.search);
   if (params.has("shot") || params.has("lock")) document.body.className = "shot";
@@ -27,7 +42,7 @@
   function id() { return "demo" + (++n); }
   function bm(title, url, tags, opts) {
     opts = opts || {};
-    return { id: id(), title: title, url: url, image: "", tags: tags || [], kind: opts.kind || "link",
+    return { id: id(), title: title, url: url, image: "", favicon: demoFavicon(url), tags: tags || [], kind: opts.kind || "link",
              text: opts.text || "", items: opts.items || [], due: opts.due || "", priority: opts.priority || "normal",
              note: opts.note || "", fav: !!opts.fav, pin: !!opts.pin, readLater: !!opts.readLater,
              opens: opts.opens || 0, lastOpenedAt: 0, createdAt: Date.now() - (opts.age || 0) };
@@ -39,14 +54,14 @@
     board("MD Omar Makki", "star", "#ffd9e2", [
       bm("MD Omar Makki", "https://mdomarmakki.com", ["creator"]),
       bm("Omar Makki", "https://omarmakki.com", ["creator"]),
+      bm("MD Omar Makki on YouTube", "https://www.youtube.com/@Omar_Makki", ["youtube"]),
+      bm("MD Omar Makki on Facebook", "https://www.facebook.com/MDOmarMakkiOfficial", ["facebook"]),
+      bm("MD Omar Makki on Instagram", "https://www.instagram.com/MDOmarMakki", ["instagram"]),
+      bm("MD Omar Makki on TikTok", "https://www.tiktok.com/@MDOmarMakki", ["tiktok"]),
       bm("Tech Makki", "https://techmakki.com", ["agency"]),
       bm("Fitnesthetic", "https://fitnesthetic.com", ["fitness"]),
       bm("Rounduply", "https://rounduply.com", ["project"]),
-      bm("MD Omar Makki on YouTube", "https://www.youtube.com/@Omar_Makki", ["youtube"]),
-      bm("MD Omar Makki on GitHub", "https://github.com/MDOmarMakki", ["github"]),
-      bm("MD Omar Makki on Facebook", "https://www.facebook.com/MDOmarMakkiOfficial", ["facebook"]),
-      bm("MD Omar Makki on Instagram", "https://www.instagram.com/MDOmarMakki", ["instagram"]),
-      bm("MD Omar Makki on TikTok", "https://www.tiktok.com/@MDOmarMakki", ["tiktok"])
+      bm("MD Omar Makki on GitHub", "https://github.com/MDOmarMakki", ["github"])
     ]),
     board("Daily Tools", "briefcase", "#c9f2dd", [
       bm("YouTube", "https://youtube.com", ["video"], { fav: true }),
@@ -117,6 +132,7 @@
     document.getElementById("preview-frame").src =
       params.has("lock") ? "newtab.html#private" : "newtab.html";
   }
+  setTimeout(show, 900);
   if (window.MSBM_VAULT && window.crypto && crypto.subtle) {
     MSBM_VAULT.create("123456", demoPrivate, "1234").then(function (created) {
       try { localStorage.setItem("msbm_vault_v1", JSON.stringify(created.record)); } catch (e) {}
